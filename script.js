@@ -35,7 +35,7 @@ function addTask() {
     taskStatusInput.value = "In Progress";
 
     // Update category dropdown
-   updateCategoryFilter();
+    updateCategoryFilter();
 
     // Display tasks
     displayTasks();
@@ -47,7 +47,7 @@ function updateCategoryFilter() {
 
     // create non-empty categorie from the task arrays
     const categories = [];
-    for (let i = 0; i <tasks.length; i++) {
+    for (let i = 0; i < tasks.length; i++) {
         if (tasks[i].category !== "" && !categories.includes(tasks[i].category)) {
             categories.push(tasks[i].category);
         }
@@ -88,7 +88,7 @@ function displayTasks() {
         // 2. Check if tasks matches
         const matchesStatus = (selectedStatus === "All" || currentTask.status === selectedStatus);
         const matchesCategory = (selectedCategory === "All" || currentTask.category === selectedCategory);
-        
+
         // Skip if task doesn't match both filters
         if (!matchesStatus || !matchesCategory) {
             continue;
